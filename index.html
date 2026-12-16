@@ -109,9 +109,8 @@ button:focus-visible,input:focus-visible{outline:5px solid #171C3D;outline-offse
 .wel-blocks{position:absolute;bottom:20px;right:20px}.wel-blocks .sb{font-size:31px;min-height:78px;padding:12px 24px}.wel-blocks .sb.hat{padding-top:24px;min-width:300px}
 
 /* اليوم الوطني */
-.nat{display:grid;grid-template-columns:900px 1fr;gap:54px;flex:1;min-height:0;align-items:center}
-.nat img{width:100%;display:block;border-radius:14px;box-shadow:0 24px 50px -16px rgba(0,0,0,.6)}
-.nat p{font-size:37px;font-weight:600;line-height:1.7;margin-bottom:30px}.nat p b{color:#FFD977}
+.nat{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1;min-height:0}
+.nat img{width:1000px;display:block;border-radius:14px;box-shadow:0 24px 50px -16px rgba(0,0,0,.6)}
 .nat-play{background:#fff;color:#075B36;font-size:31px}
 
 /* المراجعة: الفيروسات */
@@ -533,8 +532,7 @@ const SLIDES = [
   { type:'welcome', scene:'dawn', fx:'zoom', strategy:'أهلًا بكنّ', bubble:'مرحبًا! أنا رفيقكنّ اليوم' },
 
   { type:'national', scene:'green', fx:'fade', strategy:'اليوم الوطني', title:'وطني، اعتزاز لا ينتهي',
-    image:'images/yamal-hero.png', audio:'images/national.m4a',
-    text:'في <b>23 سبتمبر</b> من كل عام نحتفل باليوم الوطني، ذكرى توحيد المملكة العربية السعودية على يد <b>الملك عبدالعزيز</b> رحمه الله عام <b>1932م</b>.' },
+    image:'images/yamal-hero.png', audio:'images/national.m4a' },
 
   { type:'attendance', scene:'paper', strategy:'التحضير', title:'من حاضرة اليوم؟' },
 
@@ -925,7 +923,7 @@ R.welcome = s => `<div class="wel"><div class="rv"><h1>أساسيات<br>سكر�
   <div class="wel-art rv">${cat('wave')}<div class="talk">${s.bubble}</div><div class="wel-blocks">${scriptHTML([{k:'flag'}, {k:'say', v:'مرحبًا بكم في سكراتش!', s:2}])}</div></div></div>`;
 
 /* --- اليوم الوطني --- */
-R.national = s => `${head(s)}<div class="nat"><img class="rv" src="${s.image}" alt="يامال العز نردّدها.. وجنودنا تجسّدها"><div class="rv"><p>${s.text}</p><button class="btn nat-play">▶ النشيد الوطني</button></div></div>`;
+R.national = s => `${head(s)}<div class="nat"><img class="rv" src="${s.image}" alt="يامال العز نردّدها.. وجنودنا تجسّدها"><button class="btn nat-play rv">▶ النشيد الوطني</button></div>`;
 INIT.national = (el, s) => {
   const au = new Audio(s.audio), b = $('.nat-play', el), paint = () => { b.textContent = au.paused ? '▶ النشيد الوطني' : '⏸ إيقاف النشيد'; };
   au.onplay = au.onpause = au.onended = paint;
